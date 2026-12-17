@@ -424,3 +424,22 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}
   .pr-main .semi p{font-size:14px;max-width:none}
   .pr-main .semi .go{font-size:14px;margin-top:5px}
 }
+
+/* ---------- 반도체: 맡기는 경우와 문의 전 안내 ---------- */
+.about-src{border-top:1px solid var(--line);padding:96px 0 104px}
+.src{display:grid;grid-template-columns:4fr 8fr;gap:60px}
+.src+.src{margin-top:88px}
+.src .sec-h{margin:0;max-width:11em}
+.nw{display:inline-block}
+@media (max-width:389px){.claim.m{--c:calc((100vw - 46px)/8)}}
+.rows2{border-top:1px solid var(--line)}
+.rows2 .row{display:grid;grid-template-columns:5fr 7fr;gap:28px;padding:26px 0 28px;border-bottom:1px solid var(--hair)}
+.rows2 h3{margin:0;font-size:21px;font-weight:500;line-height:1.45;color:var(--blue)}
+.rows2 p{margin:0;font-size:17px;color:var(--ink)}
+@media (max-width:1023px){.src{grid-template-columns:1fr;gap:28px}.src .sec-h{max-width:none}}
+@media (max-width:760px){
+  .about-src{padding:64px 0 68px}
+  .src+.src{margin-top:60px}
+  .rows2 .row{grid-template-columns:1fr;gap:8px;padding:20px 0 22px}
+  .rows2 h3{font-size:20px}
+}
