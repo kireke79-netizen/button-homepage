@@ -16,7 +16,7 @@
   function total(){return rows.reduce(function(s,r){return s+(file(r)?file(r).size:0)},0)}
   function check(r){
     var f=file(r),m='';
-    if(f&&!(f.type?/^image\/(jpeg|png)$/.test(f.type):/\.(jpe?g|png)$/i.test(f.name)))m=d.type;else if(total()>LIMIT)m=d.size;
+    if(f&&!(f.type?/^(image\/(jpeg|png)|application\/pdf)$/.test(f.type):/\.(jpe?g|png|pdf)$/i.test(f.name)))m=d.type;else if(total()>LIMIT)m=d.size;
     if(m)r.input.value='';
     err.textContent=m;draw();
   }
