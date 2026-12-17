@@ -32,7 +32,8 @@
   window.ButtonFlow = function (canvas, opts) {
     opts = opts || {};
     /* 영문·중문 첫 화면은 그 언어 문구만 흐른다 */
-    var HEADS = opts.head ? opts.head.map(function (s) { return ['P', s]; }) : HEAD, BODIES = opts.body ? opts.body.map(function (s) { return ['P', s]; }) : BODY;
+    var HEADS = opts.head ? opts.head.map(function (s) { return ['P', s]; }) : HEAD, BODIES = opts.body ? opts.body.map(function (s) { return typeof s === 'string' ? ['P', s] : s; }) : BODY;
+    var GRID = opts.grid || GRID_FAMILY;
     var FLOW = opts.family || FLOW_FAMILY;
     var ctx = canvas.getContext('2d');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -112,8 +113,8 @@
       corP = opts.prLines ? corpus(BODIES.filter(function (b) { return b[0] === 'P'; }), fsB + 'px ' + FLOW, fsB) : corB;
       atB = atlas(fsB + 'px ' + FLOW, fsB, INK);
       atH = atlas('bold ' + fsH + 'px ' + FLOW, fsH, INK);
-      atS = atlas(gfs + 'px ' + GRID_FAMILY, gfs, BLUE);
-      atL = atlas(gfs + 'px ' + GRID_FAMILY, gfs, LIT);
+      atS = atlas(gfs + 'px ' + GRID, gfs, BLUE);
+      atL = atlas(gfs + 'px ' + GRID, gfs, LIT);
       g0 = opts.layout(W, H);
       readClear();
       /* 지면 짜임: 빈 줄, 제목 줄, 본문 여러 줄이 되풀이된다 */
@@ -352,7 +353,7 @@
     }
     window.addEventListener('resize', resize);
     var ready = (document.fonts && document.fonts.load)
-      ? Promise.all([document.fonts.load('16px "Button Batang"'), document.fonts.load('bold 27px "Button Batang"'), document.fonts.load('15px "Button Sans"')].concat(opts.family ? ['', 'bold '].map(function (w) { return document.fonts.load(w + '16px ' + FLOW, CHARS.join('')); }) : [], [document.fonts.ready]))
+      ? Promise.all([document.fonts.load('16px "Button Batang"'), document.fonts.load('bold 27px "Button Batang"'), document.fonts.load('15px "Button Sans"')].concat(opts.family ? ['', 'bold '].map(function (w) { return document.fonts.load(w + '16px ' + FLOW, CHARS.join('')); }).concat(opts.grid ? document.fonts.load('15px ' + GRID, CHARS.join('')) : []) : [], [document.fonts.ready]))
       : Promise.resolve();
     function go() { resize(); start(); }
     ready.then(go, go);

@@ -85,3 +85,64 @@
 .zh .lines li{text-wrap:balance}
 @media (max-width:350px){.first{min-height:480px}}
 .zh .name .nb{margin-left:-.35em}
+
+/* ---------- 첫 화면: 한국어와 같은 짜임(홍보 글자 + 반도체 원) ---------- */
+.gate-body.zh,.page.zh{font-family:var(--sans)}
+.intl .pr-main .pr p{white-space:normal;max-width:20em;line-height:1.45}
+.intl.zh .pr-main .pr p{white-space:nowrap;max-width:none}
+.intl.en .pr-main .pr h2{font-size:clamp(130px,19vw,300px);letter-spacing:-.02em;margin-bottom:22px}
+.intl.zh .pr-main .pr h2{letter-spacing:0}
+.intl.en .pr-main .semi h2{font-size:26px}
+@media (min-width:761px) and (max-width:1023px) and (min-height:521px){.intl.en .pr-main .pr h2{font-size:27vw}}
+@media (max-width:760px){
+  .intl.en .pr-main .pr h2{font-size:clamp(120px,44vw,200px);margin:0 -.02em 14px 0}
+  .intl.en .pr-main .pr p{max-width:17em;margin-left:auto}
+  .intl.en .pr-main .semi h2{font-size:20px}
+}
+@media (max-height:520px) and (min-width:480px){
+  .intl.en .pr-main .pr h2{font-size:clamp(76px,32vh,140px);margin-bottom:8px}
+  .intl.en .pr-main .pr p{max-width:none;white-space:nowrap}
+  .intl.en .pr-main .semi h2{font-size:18px}
+}
+/* ---------- 반도체 쪽 ---------- */
+.page.intl .hero p{max-width:30em}
+.page.intl.zh .hero p{max-width:26em}
+.page.intl.en .hero h1{max-width:9em}
+.page.intl .hero h1,.page.intl .steps h3{text-wrap:balance}
+.page.intl .steps p{max-width:17em}
+.page.intl.en .claim.d{--c:60px}
+@media (max-width:1100px){.page.intl.en .claim.d{--c:min(48px,calc((100vw - 122px)/15))}}
+@media (max-width:760px){
+  .page.intl.en .claim.m{--c:min(42px,calc((100vw - 46px)/8))}
+  .page.intl.zh .claim.m{--c:min(56px,calc((100vw - 46px)/5))}
+  .page.intl.zh .claim.m span{font-size:32px}
+}
+@media (max-width:350px){
+  .intl.en .pr-main .pr .txt{top:13dvh}
+  .intl.en .pr-main .pr h2{font-size:112px;margin-bottom:8px}
+  .intl.en .pr-main .pr .go{font-size:19px;margin-top:12px}
+  .intl.en .pr-main .semi h2{font-size:17px}
+  .intl.en .pr-main .semi p,.intl.en .pr-main .semi .go{font-size:13px}
+}
+.intl.en .pr-hero h1{font-size:clamp(34px,4.5vw,70px)}
+@media (max-width:760px){.page.intl.en .hero{height:min(100vh,740px);min-height:640px}}
+/* 채점 뒤 고침: 중문 입력칸 글꼴, 중간 폭의 제목과 원, 진행 단계, 좁은 휴대폰 */
+.intl.zh .f input,.intl.zh .f select,.intl.zh .f textarea{font-family:"Button Latin Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.page.intl .hero p{max-width:min(30em,38vw)}
+.page.intl.zh .hero p{max-width:min(26em,38vw)}
+.page.intl.zh .hero h1{max-width:6.4em}
+@media (min-width:761px) and (max-width:1023px){
+  .page.intl .steps{grid-template-columns:1fr 1fr}
+  .page.intl .steps li{padding:26px 28px 34px 0}
+  .page.intl .steps li:nth-child(even){padding-left:28px}
+  .page.intl .steps li:nth-child(odd){padding-left:0;border-left:0}
+  .page.intl .steps li:nth-child(n+3){border-top:1px solid var(--hair)}
+}
+@media (max-width:760px){.page.intl .hero p,.page.intl.zh .hero p{max-width:none}}
+@media (max-width:389px){
+  .page.intl .top .logo img{width:80px}
+  .page.intl .top nav{font-size:clamp(12.5px,4vw,15px);white-space:nowrap;margin-right:-3px}
+  .page.intl .top nav a{padding:12px 3px}
+  .page.intl.en .hero h1{font-size:min(40px,11vw)}
+  .intl.en .pr-hero h1{font-size:min(34px,8.5vw)}
+}
