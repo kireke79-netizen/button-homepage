@@ -464,3 +464,9 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}
 .photos .ph-x:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
 .photos .ph-e{color:#9B1C1C;font-size:16px;line-height:1.7}
 .photos .ph-e:not(:empty){margin-top:10px}
+
+/* 문의 보내는 중 */
+.send[disabled]{opacity:.72;cursor:default;background:var(--blue);color:#fff}
+.send-note{grid-column:1/-1;margin:0;font-size:16px;line-height:1.7;color:var(--ink)}
+.send-note:empty{display:none}
+.send-note.bad{color:#9B1C1C}
