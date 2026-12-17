@@ -31,6 +31,9 @@
 
   window.ButtonFlow = function (canvas, opts) {
     opts = opts || {};
+    /* 영문·중문 첫 화면은 그 언어 문구만 흐른다 */
+    var HEADS = opts.head ? opts.head.map(function (s) { return ['P', s]; }) : HEAD, BODIES = opts.body ? opts.body.map(function (s) { return ['P', s]; }) : BODY;
+    var FLOW = opts.family || FLOW_FAMILY;
     var ctx = canvas.getContext('2d');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var RATE = opts.rate || 1;
@@ -45,7 +48,7 @@
     /* ---- 글자 조각(아틀라스): 소수점 위치에서도 매끄럽게 움직이고, 농도·크기·글꼴 교차를 연속 값으로 다룬다 ---- */
     var CHARS = (function () {
       var seen = {}, out = [];
-      HEAD.concat(BODY).forEach(function (s) { for (var i = 0; i < s[1].length; i++) { var c = s[1][i]; if (c !== ' ' && !seen[c]) { seen[c] = 1; out.push(c); } } });
+      HEADS.concat(BODIES).forEach(function (s) { for (var i = 0; i < s[1].length; i++) { var c = s[1][i]; if (c !== ' ' && !seen[c]) { seen[c] = 1; out.push(c); } } });
       return out;
     })();
     function atlas(font, size, color) {
@@ -104,11 +107,11 @@
       V0 = (small ? 260 : 340) * (opts.flowRate || 1); VG = (small ? 60 : 75) * RATE; LAM = small ? 30 : 40; AMP = small ? 3 : 4.2;
       cols = Math.ceil(W / cell) + 2; rows = Math.ceil(H / cell) + 1;
       gx0 = -cell; gy0 = 0;
-      corH = corpus(HEAD, 'bold ' + fsH + 'px ' + FLOW_FAMILY, fsH);
-      corB = corpus(opts.flowOnly ? BODY.filter(function (b) { return b[0] === 'P'; }) : BODY, fsB + 'px ' + FLOW_FAMILY, fsB);
-      corP = opts.prLines ? corpus(BODY.filter(function (b) { return b[0] === 'P'; }), fsB + 'px ' + FLOW_FAMILY, fsB) : corB;
-      atB = atlas(fsB + 'px ' + FLOW_FAMILY, fsB, INK);
-      atH = atlas('bold ' + fsH + 'px ' + FLOW_FAMILY, fsH, INK);
+      corH = corpus(HEADS, 'bold ' + fsH + 'px ' + FLOW, fsH);
+      corB = corpus(opts.flowOnly ? BODIES.filter(function (b) { return b[0] === 'P'; }) : BODIES, fsB + 'px ' + FLOW, fsB);
+      corP = opts.prLines ? corpus(BODIES.filter(function (b) { return b[0] === 'P'; }), fsB + 'px ' + FLOW, fsB) : corB;
+      atB = atlas(fsB + 'px ' + FLOW, fsB, INK);
+      atH = atlas('bold ' + fsH + 'px ' + FLOW, fsH, INK);
       atS = atlas(gfs + 'px ' + GRID_FAMILY, gfs, BLUE);
       atL = atlas(gfs + 'px ' + GRID_FAMILY, gfs, LIT);
       g0 = opts.layout(W, H);
@@ -349,7 +352,7 @@
     }
     window.addEventListener('resize', resize);
     var ready = (document.fonts && document.fonts.load)
-      ? Promise.all([document.fonts.load('16px "Button Batang"'), document.fonts.load('bold 27px "Button Batang"'), document.fonts.load('15px "Button Sans"'), document.fonts.ready])
+      ? Promise.all([document.fonts.load('16px "Button Batang"'), document.fonts.load('bold 27px "Button Batang"'), document.fonts.load('15px "Button Sans"')].concat(opts.family ? ['', 'bold '].map(function (w) { return document.fonts.load(w + '16px ' + FLOW, CHARS.join('')); }) : [], [document.fonts.ready]))
       : Promise.resolve();
     function go() { resize(); start(); }
     ready.then(go, go);

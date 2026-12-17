@@ -1,0 +1,87 @@
+/* 영문·중문 쪽에만 쓰는 모양. 한국어 쪽은 button.css만 쓴다 */
+/* 중문: 로마자만 버튼 글꼴, 한자는 모두 한 글꼴로(섞이지 않게) */
+@font-face{font-family:"Button Latin";src:url("fonts/ButtonBatang-Regular.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0020-007E,U+00A9,U+00B7,U+AC00-D7A3}
+@font-face{font-family:"Button Latin";src:url("fonts/ButtonBatang-Bold.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0020-007E,U+00A9,U+00B7,U+AC00-D7A3}
+@font-face{font-family:"Button Latin Sans";src:url("fonts/ButtonSans-Regular.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0020-007E,U+00A9,U+00B7,U+AC00-D7A3}
+@font-face{font-family:"Button Latin Sans";src:url("fonts/ButtonSansMedium-Regular.woff2") format("woff2");font-weight:500;font-display:swap;unicode-range:U+0020-007E,U+00A9,U+00B7,U+AC00-D7A3}
+.intl{word-break:normal;overflow-wrap:break-word}
+.intl.zh{--serif:"Button Latin","Noto Serif SC","Songti SC","SimSun",serif;--sans:"Button Latin Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-family:var(--serif);line-break:strict}
+.intl.zh h1,.intl.zh h2,.intl.zh h3,.intl.zh h4{text-wrap:balance}
+.intl.en h3,.intl.en .closing p{text-wrap:balance}
+.intl.en{line-height:1.75}
+.intl.en .rows p,.intl.en .who p,.intl.en .pair p{line-height:1.65}
+.intl.en .ask,.intl.zh .ask{white-space:nowrap}
+
+/* ---------- 첫 화면: 글줄이 큰 글자 속을 지나간다 ---------- */
+.first{position:relative;isolation:isolate;overflow:hidden;height:calc(100vh - 58px);height:calc(100dvh - 58px);min-height:560px}
+.first canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.first-top{position:absolute;z-index:2;left:var(--edge);right:var(--edge);top:36px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.intl{--edge:var(--g)}
+.first-side{display:flex;align-items:center;gap:22px}
+.first-big{position:absolute;left:50%;top:45%;transform:translateY(-54%);mix-blend-mode:difference;color:#FAF8F2}
+.first-big .big-word{font-weight:700;font-size:clamp(130px,19vw,300px);line-height:1;letter-spacing:-.02em;margin:0 0 22px -.04em}
+.zh .first-big .big-word{font-size:clamp(120px,15vw,230px);letter-spacing:0;margin-left:-.04em}
+.first-big .big-line{font-size:clamp(19px,1.75vw,26px);line-height:1.45;max-width:20em}
+.first-big .big-go{display:inline-block;margin-top:26px;font-weight:700;font-size:24px;line-height:1.3;padding-bottom:5px;border-bottom:2px solid currentColor}
+.first-big .big-go:hover,.first-big .big-go:focus-visible{border-bottom-width:4px;padding-bottom:3px}
+.first-big .big-go:focus-visible{outline:2px solid currentColor;outline-offset:7px}
+.pr-body .first-say{position:absolute;left:var(--edge);bottom:44px;font-weight:400;font-size:clamp(19px,1.6vw,24px);line-height:1.4}
+.first-say span,.first-say b{display:block;width:max-content;max-width:100%}
+.first-say b{font-size:clamp(34px,3.4vw,52px);line-height:1.15;letter-spacing:-.01em;margin-top:6px}
+.first-menu{padding:0 var(--edge);min-height:58px;align-items:center}
+.intro .first-p{font-size:clamp(22px,2.2vw,30px);line-height:1.55;font-weight:700}
+@media (max-width:760px){
+  .first{min-height:520px}
+  .first-top{top:14px;flex-wrap:wrap;gap:4px 8px}
+  .first-side{gap:6px;margin-left:auto}
+  .first-side .langs a{padding:12px 6px}
+  .first-big{left:auto;right:22px;top:17%;transform:none;text-align:right}
+  .first-big .big-word{font-size:clamp(130px,46vw,210px);margin:0 -.02em 14px 0}
+  .zh .first-big .big-word{font-size:clamp(96px,36vw,160px);margin:0 -.03em 16px 0}
+  .first-big .big-line{font-size:clamp(16px,4.6vw,19px);max-width:17em;margin-left:auto}
+  .zh .first-big .big-line{font-size:4.5vw;max-width:none;white-space:nowrap}
+  .first-big .big-go{font-size:20px;margin-top:18px}
+  .pr-body .first-say{bottom:26px;right:22px;font-size:16px}
+  .first-say b{font-size:clamp(28px,8.4vw,38px)}
+}
+@media (max-height:520px) and (min-width:480px){
+  .first{min-height:330px;height:calc(100vh - 58px)}
+  .first-top{top:8px}
+  .first-big{left:50%;right:auto;top:56%;transform:translateY(-50%);text-align:left}
+  .first-big .big-word,.zh .first-big .big-word{font-size:clamp(84px,30vh,130px);margin-bottom:8px}
+  .first-big .big-line{font-size:15px;margin:0}
+  .first-big .big-go{font-size:17px;margin-top:10px}
+  .pr-body .first-say{bottom:18px;right:auto;font-size:14px;max-width:44vw}
+  .first-say b{font-size:24px}
+}
+@media (min-width:761px) and (max-width:1023px) and (min-height:521px){
+  .first-big .big-word{font-size:27vw}
+  .zh .first-big .big-word{font-size:21vw}
+}
+@media (max-width:379px){
+  .first-top .logo img{width:88px}
+  .first-side .langs a{padding:12px 4px}
+  .first-side .ask{padding:7px 7px;font-size:13px}
+  .first-top{gap:4px 4px}
+}
+/* 굵은 흐름 줄이 왼쪽 아래 문구와 겹쳐 보이지 않게 여유를 둔다 */
+.pr-body .first-say{padding-top:22px}
+.zh .first-menu{line-height:1.7;min-height:58px;max-height:58px}
+@media (max-width:760px){.zh .first-menu{max-height:none}}
+/* 줄바꿈 다듬기 */
+.intl p,.intl li{text-wrap:pretty}
+.intl .deck{text-wrap:balance}
+.intl .consent input{flex:none}
+@media (max-width:1023px){
+  .intl .sol .rail{flex-wrap:nowrap}
+  .intl .sol .no{flex:none}
+}
+@media (max-width:350px){
+  .first-menu{font-size:11px;gap:0 7px}
+  .pr-body .first-say{font-size:14.5px}
+  .first-side .ask{padding:6px 5px;font-size:12px}
+  .first-side .langs a{padding:12px 3px}
+}
+.zh .lines li{text-wrap:balance}
+@media (max-width:350px){.first{min-height:480px}}
+.zh .name .nb{margin-left:-.35em}
