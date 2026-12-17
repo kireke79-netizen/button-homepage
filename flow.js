@@ -36,7 +36,7 @@
     var RATE = opts.rate || 1;
     var FACE = opts.base || WAFER, DIM = opts.dim || 1;
     var W = 0, H = 0, dpr = 1, cell = 24, fsB = 16, fsH = 27, gfs = 15, cols = 0, rows = 0, gx0 = 0, gy0 = 0;
-    var corH = null, corB = null, rowType = [], rowOff = [], rowMul = [], g0 = null;
+    var corH = null, corB = null, corP = null, rowType = [], rowOff = [], rowMul = [], g0 = null;
     var sel = 0, vel = 0, acc = 0, target = 0, clock = 20, age = 0, last = 0;
     var raf = 0, running = false, clearRects = [], patch = null;
     var atB = null, atH = null, atS = null, atL = null;
@@ -106,6 +106,7 @@
       gx0 = -cell; gy0 = 0;
       corH = corpus(HEAD, 'bold ' + fsH + 'px ' + FLOW_FAMILY, fsH);
       corB = corpus(opts.flowOnly ? BODY.filter(function (b) { return b[0] === 'P'; }) : BODY, fsB + 'px ' + FLOW_FAMILY, fsB);
+      corP = opts.prLines ? corpus(BODY.filter(function (b) { return b[0] === 'P'; }), fsB + 'px ' + FLOW_FAMILY, fsB) : corB;
       atB = atlas(fsB + 'px ' + FLOW_FAMILY, fsB, INK);
       atH = atlas('bold ' + fsH + 'px ' + FLOW_FAMILY, fsH, INK);
       atS = atlas(gfs + 'px ' + GRID_FAMILY, gfs, BLUE);
@@ -118,7 +119,8 @@
       rowType.push(2, 2);
       while (rowType.length < rows + 2) { rowType.push(0, 1); n = BLOCKS[b++ % BLOCKS.length]; while (n--) rowType.push(2); }
       /* 선택 글과 같은 높이에는 큰 제목 줄을 두지 않는다 */
-      clearRects.forEach(function (c) {
+      var cbT = canvas.getBoundingClientRect();
+      clearRects.concat((opts.thin || []).map(function (el) { var b = el.getBoundingClientRect(); return { y0: b.top - cbT.top, y1: b.bottom - cbT.top }; })).forEach(function (c) {
         if (c.img) return;
         for (var q = 0; q < rowType.length; q++) { var yq = gy0 + q * cell + cell / 2; if (rowType[q] === 1 && yq > c.y0 - 20 && yq < c.y1 + 20) rowType[q] = 2; }
       });
@@ -137,7 +139,7 @@
         if (el.tagName === 'IMG' || !document.createRange || getComputedStyle(el).display !== 'block') b = el.getBoundingClientRect();
         else { var rg = document.createRange(); rg.selectNodeContents(el); b = rg.getBoundingClientRect(); }
         if (!b.width) return;
-        clearRects.push({ img: el.tagName === 'IMG', x0: b.left - cb.left, y0: b.top - cb.top, x1: b.right - cb.left, y1: b.bottom - cb.top });
+        clearRects.push({ lo: (opts.faint || []).indexOf(el) >= 0 ? 0.13 : 0, img: el.tagName === 'IMG', x0: b.left - cb.left, y0: b.top - cb.top, x1: b.right - cb.left, y1: b.bottom - cb.top });
       });
       /* 글 둘레의 칸 선을 서서히 지우는 부드러운 덮개(한 번만 만든다) */
       patch = document.createElement('canvas');
@@ -154,7 +156,7 @@
         var c = clearRects[i];
         var dx = Math.max(c.x0 - 20 - x, 0, x - c.x1 - 20), dy = Math.max(c.y0 - 8 - y, 0, y - c.y1 - 8);
         if (dx > f || dy > f) continue;
-        a = Math.min(a, smooth(0, f, Math.sqrt(dx * dx + dy * dy)));
+        a = Math.min(a, c.lo + (1 - c.lo) * smooth(0, c.lo ? f * 0.6 : f, Math.sqrt(dx * dx + dy * dy)));   /* lo: 완전히 비우지 않고 옅게 남긴다 */
       }
       return a;
     }
@@ -244,7 +246,7 @@
         var reach = R * 1.03 + lamA;
         for (row = 0; row < rows; row++) {
           type = rowType[row]; if (!type) continue;
-          cor = type === 1 ? corH : corB;
+          cor = type === 1 ? corH : corP;
           var at = type === 1 ? atH : atB;
           yc = gy0 + row * cell + cell / 2 + (type === 1 ? -5 : 0);
           var s = travel(row, t) + rowOff[row];

@@ -10,14 +10,14 @@
 <meta content="https://the-button.co.kr/img/og.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/>
 <link href="img/logo-black.png" rel="icon"/>
 <link as="font" crossorigin="" href="fonts/ButtonBatang-Bold.woff2" rel="preload" type="font/woff2"/>
-<link href="button.css" rel="stylesheet"/>
+<link href="button.css?v=20261217" rel="stylesheet"/>
 <link href="https://the-button.co.kr/" hreflang="ko" rel="alternate"/><link href="https://the-button.co.kr/en/" hreflang="en" rel="alternate"/><link href="https://the-button.co.kr/zh/" hreflang="zh-CN" rel="alternate"/><link href="https://the-button.co.kr/" hreflang="x-default" rel="alternate"/></head>
 <body class="gate-body">
-<h1 class="sr">BUTTON. 홍보와 반도체 중 하나를 고르세요.</h1>
+<h1 class="sr">BUTTON. 브랜딩 PR 에이전시</h1>
 <div class="field" aria-hidden="true"><canvas id="field"></canvas></div>
 <div class="gate-top"><a class="logo" href="index.html"><img src="img/logo-black-mark.png" alt="BUTTON"></a></div>
 <div aria-label="Language" class="langs gate-langs" role="group"><a aria-current="true" href="index.html" hreflang="ko" lang="ko">KO</a><a href="en/index.html" hreflang="en" lang="en">EN</a><a href="zh/index.html" hreflang="zh-CN" lang="zh-CN">中文</a></div>
-<main class="gate" id="gate">
+<main class="gate pr-main" id="gate">
   <a class="side pr" href="pr.html" data-side="pr">
     <span class="txt">
       <h2>홍보</h2>
@@ -29,45 +29,34 @@
     <span class="disc" aria-hidden="true"></span>
     <span class="txt">
       <h2>반도체</h2>
-      <p>한국과 중국에서 반도체 부품 수급</p>
+      <p>한국과 중국에서<br>부품 수급</p>
       <span class="go">반도체 보기</span>
     </span>
   </a>
 </main>
-<script src="flow.js"></script>
+<script src="flow.js?v=20261217"></script>
 <script>
 (function(){
   var gate=document.getElementById('gate');
   var prT=gate.querySelector('.pr .txt'), seT=gate.querySelector('.semi .txt'), disc=gate.querySelector('.semi .disc');
   /* 높이가 낮은 화면(가로로 든 휴대폰, 크게 확대한 화면). button.css의 같은 조건과 짝 */
   var low=window.matchMedia('(max-height:520px) and (min-width:480px)');
-  /* 웨이퍼는 잘리지 않은 큰 원. '반도체' 글은 그 원 안에 놓인다(원의 위치에서 글 자리를 정한다) */
+  /* 홍보가 화면 전체를 쓰고, 반도체는 왼쪽 아래의 작은 원. 글은 원 한가운데 놓인다 */
   function layout(W,H){
-    var side=seT.parentNode.getBoundingClientRect(), th=seT.offsetHeight, R, cx, cy, tx, ty;
-    if(low.matches){
-      var band=H-54-8;
-      R=Math.min(band/2,W*0.23);
-      cx=W-R-24; cy=54+band/2;
-      tx=cx-seT.offsetWidth/2; ty=cy-th/2;
-    }else if(W<=760){
-      var top=prT.getBoundingClientRect().bottom;
-      R=Math.min(W*0.47,(H-20-top)/2-14);
-      cx=W*0.5; cy=(top+H-20)/2;
-      tx=cx-R*0.62; ty=cy+R*0.42-th;
-    }else{
-      R=Math.min(H*0.46,W*0.29);
-      cx=W-R-30; cy=H*0.5;
-      tx=cx-R*0.6; ty=cy+R*0.5-th;
-    }
+    var side=seT.parentNode.getBoundingClientRect(), tw=seT.offsetWidth, th=seT.offsetHeight, need=Math.hypot(tw,th)/2+10, R, gap;
+    if(low.matches){ R=Math.max(need,H*0.25); gap=16; }
+    else if(W<=760){ R=Math.max(need,W*0.27); gap=22; }
+    else { R=Math.max(need,Math.min(H*0.19,W*0.13)); gap=62; }
+    var cx=R+gap, cy=H-R-Math.min(gap,48), tx=cx-tw/2, ty=cy-th/2;
     seT.style.left=Math.round(tx-side.left)+'px'; seT.style.top=Math.round(ty-side.top)+'px'; seT.style.bottom='auto';
     /* 원 안은 어디든 반도체 쪽 링크 */
     disc.style.left=Math.round(cx-R-side.left)+'px'; disc.style.top=Math.round(cy-R-side.top)+'px'; disc.style.width=disc.style.height=Math.round(2*R)+'px';
     return {cx:cx, cy:cy, R:R};
   }
   var flow=window.ButtonFlow(document.getElementById('field'),{
-    layout:layout, clear:[].slice.call(gate.querySelectorAll('.txt h2,.txt p,.txt .go')).concat([document.querySelector('.gate-top img'),document.querySelector('.gate-langs')])
+    layout:layout, prLines:true, thin:[gate.querySelector('.pr h2')], faint:[].slice.call(gate.querySelectorAll('.pr p,.pr .go')), clear:[].slice.call(gate.querySelectorAll('.semi h2,.txt p,.txt .go')).concat([document.querySelector('.gate-top img'),document.querySelector('.gate-langs')])
   });
-  function set(v){ if(v) gate.dataset.sel=v; else delete gate.dataset.sel; flow.select(v==='pr'?-1:v==='semi'?1:0); }
+  function set(v){ if(v) gate.dataset.sel=v; else delete gate.dataset.sel; flow.select(v==='pr'?-1:0); }
   [].forEach.call(gate.querySelectorAll('.side'),function(a){
     var s=a.dataset.side;
     a.addEventListener('pointerenter',function(e){ if(e.pointerType!=='touch') set(s); });
