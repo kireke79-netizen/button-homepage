@@ -10,7 +10,7 @@
 <link href="../img/logo-black.png" rel="icon"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Serif+SC:wght@400;700&amp;display=swap" rel="stylesheet"/>
-<link href="../button.css?v=20261217d" rel="stylesheet"/>
+<link href="../button.css?v=20261217f" rel="stylesheet"/>
 <link href="../intl.css?v=20261217d" rel="stylesheet"/>
 <link href="https://the-button.co.kr/semiconductor.html" hreflang="ko" rel="alternate"/><link href="https://the-button.co.kr/en/semiconductor.html" hreflang="en" rel="alternate"/><link href="https://the-button.co.kr/zh/semiconductor.html" hreflang="zh-CN" rel="alternate"/><link href="https://the-button.co.kr/semiconductor.html" hreflang="x-default" rel="alternate"/></head>
 <body class="page intl zh">
@@ -76,7 +76,7 @@
       <p class="lead">请<span class="nb">告诉</span><span class="nb">我们</span><span class="nb">您要</span>找的<span class="nb">零部件。</span></p>
       <p class="note"><span class="nb">负责</span>人会<span class="nb">通过</span>您<span class="nb">留下</span>的<span class="nb">邮箱</span>与您<span class="nb">联系。</span></p>
     </div>
-    <form action="https://formsubmit.co/kevin@k-hj.co.kr" method="POST">
+    <form action="https://formsubmit.co/kevin@k-hj.co.kr" method="POST" enctype="multipart/form-data">
       <input name="_subject" type="hidden" value="[BUTTON 홈페이지] 반도체 부품 문의 (중문)">
       <input name="_template" type="hidden" value="table">
       <input name="_next" type="hidden" value="https://the-button.co.kr/zh/semiconductor-thanks.html">
@@ -90,7 +90,15 @@
       <div class="f"><label for="s-part">品名、料号（P/N）</label><input id="s-part" name="품명_부품번호"></div>
       <div class="f"><label for="s-qty">数量、期望交期</label><input id="s-qty" name="수량_희망납기"></div>
       <div class="f full"><label for="s-msg">咨询内容<span class="req">*</span></label><textarea id="s-msg" name="문의내용" placeholder="请填写适用设备、规格、有无图纸等信息。" required></textarea></div>
-      <div class="consent">个人信息收集与使用说明 — 收集项目：姓名、邮箱、公司/所属、联系电话 / 使用目的：确认并回复咨询 / 保存期限：咨询处理后1年。您可以拒绝同意，但届时将无法受理咨询。<label for="s-agree"><input id="s-agree" name="개인정보동의" required="" type="checkbox" value="同意"/>我同意收集和使用个人信息。</label></div>
+      <div class="f full photos" role="group" aria-labelledby="s-photo-t" data-pick="选择照片" data-more="继续添加照片" data-del="移除" data-type="未添加此文件。只能上传 JPG 或 PNG 照片。" data-size="照片总大小超过 10MB，未添加此照片。请缩小文件或选择其他照片。">
+        <p class="ph-t" id="s-photo-t">照片附件（选填）</p>
+        <p class="ph-h" id="s-photo-h">请上传铭牌或零部件的照片。最多3张 JPG 或 PNG，总计不超过 10MB。</p>
+        <div class="shot"><input accept="image/jpeg,image/png" aria-describedby="s-photo-h" aria-label="照片附件（选填） 1" id="s-photo1" name="attachment" type="file"></div>
+        <div class="shot"><input accept="image/jpeg,image/png" aria-describedby="s-photo-h" aria-label="照片附件（选填） 2" id="s-photo2" name="attachment2" type="file"></div>
+        <div class="shot"><input accept="image/jpeg,image/png" aria-describedby="s-photo-h" aria-label="照片附件（选填） 3" id="s-photo3" name="attachment3" type="file"></div>
+        <p class="ph-e" role="alert"></p>
+      </div>
+      <div class="consent">个人信息收集与使用说明 — 收集项目：姓名、邮箱、公司/所属、联系电话、附件照片 / 使用目的：确认并回复咨询 / 保存期限：咨询处理后1年。您可以拒绝同意，但届时将无法受理咨询。<label for="s-agree"><input id="s-agree" name="개인정보동의" required="" type="checkbox" value="同意"/>我同意收集和使用个人信息。</label></div>
       <button class="send" type="submit">发送咨询</button>
     </form>
   </div>
@@ -119,5 +127,6 @@
   });
 })();
 </script>
+<script src="../attach.js?v=20261217f"></script>
 </body>
 </html>

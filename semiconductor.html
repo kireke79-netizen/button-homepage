@@ -9,7 +9,7 @@
 <meta content="https://the-button.co.kr/img/og.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/>
 <link href="img/logo-black.png" rel="icon"/>
 <link as="font" crossorigin="" href="fonts/ButtonBatang-Bold.woff2" rel="preload" type="font/woff2"/>
-<link href="button.css?v=20261217d" rel="stylesheet"/>
+<link href="button.css?v=20261217f" rel="stylesheet"/>
 <link href="https://the-button.co.kr/semiconductor.html" hreflang="ko" rel="alternate"/><link href="https://the-button.co.kr/en/semiconductor.html" hreflang="en" rel="alternate"/><link href="https://the-button.co.kr/zh/semiconductor.html" hreflang="zh-CN" rel="alternate"/><link href="https://the-button.co.kr/semiconductor.html" hreflang="x-default" rel="alternate"/></head>
 <body class="page">
 <header class="top">
@@ -74,7 +74,7 @@
       <p class="lead">찾는 부품을 알려 주세요.</p>
       <p class="note">남겨 주신 메일로 담당자가 연락드립니다.</p>
     </div>
-    <form action="https://formsubmit.co/kevin@k-hj.co.kr" method="POST">
+    <form action="https://formsubmit.co/kevin@k-hj.co.kr" method="POST" enctype="multipart/form-data">
       <input name="_subject" type="hidden" value="[BUTTON 홈페이지] 반도체 부품 문의">
       <input name="_template" type="hidden" value="table">
       <input name="_next" type="hidden" value="https://the-button.co.kr/semiconductor-thanks.html">
@@ -88,8 +88,16 @@
       <div class="f"><label for="s-part">품명, 부품 번호</label><input id="s-part" name="품명_부품번호"></div>
       <div class="f"><label for="s-qty">수량, 희망 납기</label><input id="s-qty" name="수량_희망납기"></div>
       <div class="f full"><label for="s-msg">내용<span class="req">*</span></label><textarea id="s-msg" name="문의내용" placeholder="사용 장비, 사양, 도면 유무 등을 적어 주세요." required></textarea></div>
+      <div class="f full photos" role="group" aria-labelledby="s-photo-t" data-pick="사진 고르기" data-more="사진 더 고르기" data-del="빼기" data-type="JPG나 PNG 사진만 올릴 수 있어 이 파일은 넣지 않았습니다." data-size="사진이 합쳐서 10MB를 넘어 이 사진은 넣지 않았습니다. 크기를 줄이거나 다른 사진을 골라 주세요.">
+        <p class="ph-t" id="s-photo-t">사진 첨부 (선택)</p>
+        <p class="ph-h" id="s-photo-h">부품 명판이나 부품 사진을 올려 주세요. JPG, PNG 3장까지, 합쳐서 10MB까지 보낼 수 있습니다.</p>
+        <div class="shot"><input accept="image/jpeg,image/png" aria-describedby="s-photo-h" aria-label="사진 첨부 (선택) 1" id="s-photo1" name="attachment" type="file"></div>
+        <div class="shot"><input accept="image/jpeg,image/png" aria-describedby="s-photo-h" aria-label="사진 첨부 (선택) 2" id="s-photo2" name="attachment2" type="file"></div>
+        <div class="shot"><input accept="image/jpeg,image/png" aria-describedby="s-photo-h" aria-label="사진 첨부 (선택) 3" id="s-photo3" name="attachment3" type="file"></div>
+        <p class="ph-e" role="alert"></p>
+      </div>
       <div class="consent">
-        개인정보 수집과 이용 안내. 수집 항목: 이름, 이메일, 회사와 소속, 연락처. 이용 목적: 문의 확인 및 회신. 보유 기간: 문의 처리 후 1년. 동의하지 않을 수 있으며, 이 경우 문의 접수가 제한됩니다.
+        개인정보 수집과 이용 안내. 수집 항목: 이름, 이메일, 회사와 소속, 연락처, 첨부 사진. 이용 목적: 문의 확인 및 회신. 보유 기간: 문의 처리 후 1년. 동의하지 않을 수 있으며, 이 경우 문의 접수가 제한됩니다.
         <label for="s-agree"><input id="s-agree" name="개인정보동의" required type="checkbox" value="동의함">개인정보 수집·이용에 동의합니다.</label>
       </div>
       <button class="send" type="submit">문의 보내기</button>
@@ -117,5 +125,6 @@
   });
 })();
 </script>
+<script src="attach.js?v=20261217f"></script>
 </body>
 </html>

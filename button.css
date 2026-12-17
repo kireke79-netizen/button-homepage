@@ -443,3 +443,24 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}
   .rows2 .row{grid-template-columns:1fr;gap:8px;padding:20px 0 22px}
   .rows2 h3{font-size:20px}
 }
+
+/* 사진 첨부 */
+.photos{min-width:0}
+.photos p{margin:0}
+.ph-t{font-size:16px;color:var(--ink)}
+.ph-h{font-size:15px;line-height:1.7;color:var(--mute);margin:4px 0 12px!important}
+.photos .shot{position:relative;display:flex;align-items:center;gap:16px;min-height:52px}
+.photos .shot[hidden]{display:none}
+.photos .shot+.shot{margin-top:8px}
+.photos.on .shot input{position:absolute;left:0;top:0;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0}
+.photos .pick{display:inline-flex;align-items:center;min-height:52px;margin:0;padding:0 24px;border:1px solid var(--blue);color:var(--blue);font-size:17px;cursor:pointer}
+.photos .pick:hover{background:var(--wafer)}
+.photos .shot input:focus-visible~.pick{outline:2px solid var(--blue);outline-offset:3px}
+.photos .shot.has{border:1px solid #5F7286;background:var(--wafer);padding-left:14px}
+.photos .has .pick,.photos .shot:not(.has) .ph-x,.photos .shot:not(.has) .ph-n,.photos .shot:not(.has) .ph-s{display:none}
+.photos .ph-s{flex:none;margin-right:auto;color:var(--mute);font-size:15px}
+.photos .ph-n{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:16px}
+.photos .ph-x{flex:none;min-height:50px;padding:0 18px;border:0;background:none;color:var(--blue);font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.photos .ph-x:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.photos .ph-e{color:#9B1C1C;font-size:16px;line-height:1.7}
+.photos .ph-e:not(:empty){margin-top:10px}

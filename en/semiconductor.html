@@ -9,7 +9,7 @@
 <meta content="https://the-button.co.kr/img/og.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/>
 <link href="../img/logo-black.png" rel="icon"/>
 <link as="font" crossorigin="" href="../fonts/ButtonBatang-Bold.woff2" rel="preload" type="font/woff2"/>
-<link href="../button.css?v=20261217d" rel="stylesheet"/>
+<link href="../button.css?v=20261217f" rel="stylesheet"/>
 <link href="../intl.css?v=20261217d" rel="stylesheet"/>
 <link href="https://the-button.co.kr/semiconductor.html" hreflang="ko" rel="alternate"/><link href="https://the-button.co.kr/en/semiconductor.html" hreflang="en" rel="alternate"/><link href="https://the-button.co.kr/zh/semiconductor.html" hreflang="zh-CN" rel="alternate"/><link href="https://the-button.co.kr/semiconductor.html" hreflang="x-default" rel="alternate"/></head>
 <body class="page intl en">
@@ -75,7 +75,7 @@
       <p class="lead">Tell us which part you need.</p>
       <p class="note">We will reply to the email address you leave.</p>
     </div>
-    <form action="https://formsubmit.co/kevin@k-hj.co.kr" method="POST">
+    <form action="https://formsubmit.co/kevin@k-hj.co.kr" method="POST" enctype="multipart/form-data">
       <input name="_subject" type="hidden" value="[BUTTON 홈페이지] 반도체 부품 문의 (영문)">
       <input name="_template" type="hidden" value="table">
       <input name="_next" type="hidden" value="https://the-button.co.kr/en/semiconductor-thanks.html">
@@ -89,7 +89,15 @@
       <div class="f"><label for="s-part">Part name, part number</label><input id="s-part" name="품명_부품번호"></div>
       <div class="f"><label for="s-qty">Quantity, preferred delivery date</label><input id="s-qty" name="수량_희망납기"></div>
       <div class="f full"><label for="s-msg">Message<span class="req">*</span></label><textarea id="s-msg" name="문의내용" placeholder="Please tell us the equipment it is for, the specifications and whether you have drawings." required></textarea></div>
-      <div class="consent">Personal information notice — Items collected: name, email, company/affiliation, phone number / Purpose: reviewing and replying to your inquiry / Retention: one year after the inquiry is handled. You may decline, but we will then be unable to accept your inquiry.
+      <div class="f full photos" role="group" aria-labelledby="s-photo-t" data-pick="Choose a photo" data-more="Add another photo" data-del="Remove" data-type="This file was not added. Only JPG and PNG photos can be attached." data-size="This photo was not added because the total would exceed 10 MB. Please reduce its size or choose another photo.">
+        <p class="ph-t" id="s-photo-t">Photos (optional)</p>
+        <p class="ph-h" id="s-photo-h">Please attach photos of the nameplate or the part. Up to 3 JPG or PNG files, 10 MB in total.</p>
+        <div class="shot"><input accept="image/jpeg,image/png" aria-describedby="s-photo-h" aria-label="Photos (optional) 1" id="s-photo1" name="attachment" type="file"></div>
+        <div class="shot"><input accept="image/jpeg,image/png" aria-describedby="s-photo-h" aria-label="Photos (optional) 2" id="s-photo2" name="attachment2" type="file"></div>
+        <div class="shot"><input accept="image/jpeg,image/png" aria-describedby="s-photo-h" aria-label="Photos (optional) 3" id="s-photo3" name="attachment3" type="file"></div>
+        <p class="ph-e" role="alert"></p>
+      </div>
+      <div class="consent">Personal information notice — Items collected: name, email, company/affiliation, phone number, attached photos / Purpose: reviewing and replying to your inquiry / Retention: one year after the inquiry is handled. You may decline, but we will then be unable to accept your inquiry.
             <label for="s-agree"><input id="s-agree" name="개인정보동의" required="" type="checkbox" value="Agreed"/>I agree to the collection and use of my personal information.</label></div>
       <button class="send" type="submit">Send inquiry</button>
     </form>
@@ -118,5 +126,6 @@
   });
 })();
 </script>
+<script src="../attach.js?v=20261217f"></script>
 </body>
 </html>
